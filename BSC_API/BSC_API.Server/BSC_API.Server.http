@@ -1,0 +1,6 @@
+@BSC_API.Server_HostAddress = http://localhost:5038
+
+GET {{BSC_API.Server_HostAddress}}/Logins/iniciarSesion/
+Accept: application/json
+
+###

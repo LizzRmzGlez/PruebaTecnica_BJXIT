@@ -1,0 +1,22 @@
+<div class="dashboard-container">
+  <div class="mensaje">
+    <h1>{{ mensaje }}</h1>
+  </div>
+  <br />
+  <div>
+    <div class="botones">
+      <div class="card shadow p-4"
+           (click)="navigateTo('productos')">
+        Productos
+      </div>
+      <div class="card shadow p-4"
+           (click)="navigateTo('pedidos')">
+        Pedidos
+      </div>
+      <div class="card shadow p-4"
+           (click)="navigateTo('usuarios')">
+        Usuarios
+      </div>
+    </div>
+  </div>
+</div>

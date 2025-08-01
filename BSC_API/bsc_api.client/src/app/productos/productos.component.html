@@ -1,0 +1,53 @@
+<div class="card-producto" (click)="obtenerProductos()">
+  <h3>Productos</h3>
+</div>
+<div class="card mt-5 " >
+  <table class="table table-striped-columns">
+    <thead>
+      <tr>
+        <th>Id Producto</th>
+        <th>Nombre</th>
+        <th>Clave</th>
+        <th>Cantidad</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+      <tr *ngFor="let producto of productos">
+        <td>{{producto.idProducto}}</td>
+        <td> {{producto.nombre}}</td>
+        <td> {{producto.clave}}</td>
+        <td> {{producto.cantidad}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="mt-5">
+  <button  class="btn btn-outline-secondary" (click)="mostrarModal = true">Agregar Producto</button>
+</div>
+
+
+<div class="modal-fondo" *ngIf="mostrarModal">
+  <div class="modal-contenido">
+    <h2>Nuevo Producto</h2>
+
+    <form [formGroup]="inserProdForm" (ngSubmit)="insertaProducto()">
+      <div class="mb-3">
+        <label class="form-label">Nombre:</label>
+        <input class="form-control" formControlName="nombre" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Clave:</label>
+        <input class="form-control" formControlName="clave" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Cantidad:</label>
+        <input class="form-control" formControlName="cantidad" type="number" />
+      </div>    
+
+      <button class="btn btn-outline-secondary me-2" type="submit">Guardar</button>
+      <button class="btn btn-outline-secondary" type="button" (click)="mostrarModal = false">Cerrar</button>
+    </form>
+  </div>
+</div>
+

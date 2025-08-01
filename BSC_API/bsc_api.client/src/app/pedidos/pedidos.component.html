@@ -1,0 +1,61 @@
+<div class="card" (click)="obtenerPedidos()">
+  <h3>Pedidos</h3>
+</div>
+<div class="card mt-5">
+  <table class="table table-striped-columns">
+    <thead>
+      <tr>
+        <th>No Pedido</th>
+        <th>Usuario</th>
+        <th>Cliente</th>
+        <th>Producto</th>
+        <th>Clave</th>
+        <th>Cantidad</th>
+        <th>Fecha</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let Pedidos of Pedidos">
+        <td>{{ Pedidos.noPedido }}</td>
+        <td> {{ Pedidos.usuario }}</td>
+        <td> {{ Pedidos.cliente }}</td>
+        <td> {{ Pedidos.producto }}</td>
+        <td> {{ Pedidos.clave }}</td>
+        <td> {{ Pedidos.cantidad }}</td>
+        <td> {{ Pedidos.fecha }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div>
+  <button class="btn btn-outline-secondary mt-5" (click)="mostrarModal = true" [hidden]="!mostrarBoton">Agregar Pedido</button>
+</div>
+
+
+<div class="modal-fondo" *ngIf="mostrarModal">
+  <div class="modal-contenido">
+    <h2>Nuevo Pedido</h2>
+
+    <form [formGroup]="inserProdForm" (ngSubmit)="insertarPerdido()">
+      <div class="mb-3">
+        <label class="form-label">Producto:</label>
+        <input class="form-control" formControlName="idProducto" type="text"/>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Cantidad:</label>
+        <input class="form-control" formControlName="cantidad"  type="number"/>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Cliente:</label>
+        <input class="form-control" formControlName="cliente" type="text" />
+      </div>
+      <div class="mb-3">
+        <input class="form-control" formControlName="idUsuarioMov" type="hidden" />
+      </div>
+
+      <button type="submit" class="btn btn-outline-secondary me-2">Guardar</button>
+      <button type="button" class="btn btn-outline-secondary" (click)="mostrarModal = false">Cerrar</button>
+    </form>
+  </div>
+</div>
+

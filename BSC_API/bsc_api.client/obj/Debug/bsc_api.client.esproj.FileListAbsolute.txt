@@ -1,0 +1,1 @@
+C:\Users\Eli\source\repos\BSC_API\bsc_api.client\obj\Debug\bsc_api.client.esproj.CoreCompileInputs.cache

@@ -1,0 +1,64 @@
+<div class="card" (click)="obtenerUsuarios()">
+  <h3>Usuarios</h3>
+</div>
+<div class="card mt-5">
+  <table class="table table-striped-columns">
+    <thead>
+      <tr>
+        <th>Id Usuario</th>
+        <th>Nombre</th>
+        <th>Correo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let usuarios of usuarios">
+        <td>{{ usuarios.IdLogin }}</td>
+        <td> {{ usuarios.Nombre }}</td>
+        <td> {{ usuarios.Correo }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div>
+  <button class="btn btn-outline-secondary mt-5" (click)="mostrarModal = true">Agregar Usuario</button>
+</div>
+
+
+<div class="modal-fondo" *ngIf="mostrarModal">
+  <div class="modal-contenido">
+    <h2>Nuevo Usuario</h2>
+
+    <form [formGroup]="inserProdForm" (ngSubmit)="insertaUsuario()">
+      <div class="mb-3">
+        <label class="form-label">Nombre:</label>
+        <input class="form-control" formControlName="nombre" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Correo:</label>
+        <input class="form-control" formControlName="correo" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Contrasena:</label>
+        <input class="form-control"
+               formControlName="contrasena"
+               [ngClass]="{
+           'is-invalid': inserProdForm.get('contrasena')?.invalid && inserProdForm.get('contrasena')?.touched
+         }" />
+
+        <ng-container *ngIf="inserProdForm.get('contrasena')?.invalid && inserProdForm.get('contrasena')?.touched">
+          <small class="text-danger">
+            La contraseña debe tener al menos 8 caracteres, incluyendo letras y números.
+          </small>
+        </ng-container>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Rol:</label>
+        <input class="form-control" formControlName="idRol" type="number" />
+      </div>
+
+      <button class="btn btn-outline-secondary me-2" type="submit">Guardar</button>
+      <button class="btn btn-outline-secondary" type="button" (click)="mostrarModal = false">Cerrar</button>
+    </form>
+  </div>
+</div>
+
